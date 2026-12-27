@@ -1,0 +1,6 @@
+{
+  "name": "OG STUDIO MC",
+  "description": "Your Minecraft Skin. Your Pose. Your Thumbnail. A browser-based 3D Minecraft character posing, lighting, and high-resolution PNG rendering studio by OG CODES.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
