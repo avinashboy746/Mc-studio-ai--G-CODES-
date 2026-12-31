@@ -7,10 +7,12 @@ import {
   Redo2,
   Save,
   SlidersHorizontal,
+  Sparkles,
   Undo2,
   Wrench,
   X,
 } from 'lucide-react';
+import { CreativeStudioShell } from './creative/CreativeStudioShell';
 import { LoadingScreen } from './components/LoadingScreen';
 import { LeftSidebar } from './components/LeftSidebar';
 import {
@@ -138,6 +140,7 @@ export default function App() {
   const [selectedPart, setSelectedPart] = useState<BodyPartId>('rightArm');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [showCreative, setShowCreative] = useState(false);
   const [projectName, setProjectName] = useState('OG Render');
   const [savedProjects, setSavedProjects] = useState<SavedProject[]>(() => loadSavedProjects());
   const [customPoses, setCustomPoses] = useState<PosePreset[]>(() => loadCustomPoses());
@@ -644,6 +647,15 @@ export default function App() {
               label="About"
               className="hidden md:flex"
             />
+            <button
+              type="button"
+              onClick={() => setShowCreative(true)}
+              title="Open OA Creative Studio"
+              className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-black whitespace-nowrap"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Creative Studio</span>
+            </button>
           </div>
 
           {/* Right Primary CTA */}
@@ -908,6 +920,13 @@ export default function App() {
           onDeleteProject={handleDeleteProject}
           onExportJson={handleExportJson}
           onImportJson={handleImportJson}
+        />
+      )}
+
+      {showCreative && (
+        <CreativeStudioShell
+          onBackTo3D={() => setShowCreative(false)}
+          onCapture3DRender={() => viewportRef.current?.captureThumbnail() ?? null}
         />
       )}
     </div>
